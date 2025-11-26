@@ -2,12 +2,12 @@ export default function Section({
     title,
     children,
     id,
-    className = "",  // Allow passing custom classes for additional styling
+    className = "",
 }: {
     title: string;
     children: React.ReactNode;
     id?: string;
-    className?: string;  // Optional className prop
+    className?: string;
 }) {
     return (
         <section id={id} className={`max-w-5xl mx-auto px-6 py-10 ${className}`}>

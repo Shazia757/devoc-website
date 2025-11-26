@@ -14,18 +14,13 @@ export default function Navbar() {
         <nav className="w-full bg-[#0b1120] border-b border-white/10 
 px-6 py-6 sticky top-0 z-50 transition-all">
 
-
-
-
-
             <div className="max-w-6xl mx-auto flex items-center justify-between">
 
-                {/* Logo */}
                 <Link href="/" className="flex items-center">
                     <Image
-                        src="/images/devoc.jpg"          // <-- place your image in /public/logo.png
+                        src="/images/devoc.jpg"    
                         alt="Logo"
-                        width={48}               // display size, adjust as needed
+                        width={48}      
                         height={48}
                         className="object-contain mix-blend-screen opacity-95  hover:opacity-100 transition"
                         priority

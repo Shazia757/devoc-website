@@ -12,11 +12,9 @@ text-white py-24 px-6 flex flex-col items-center">
                 Have questions about DeVoc? We’re here to help.
             </p>
 
-            {/* Contact Card */}
             <div className="w-full max-w-xl p-8 rounded-2xl shadow-2xl
                             bg-white/5 backdrop-blur-lg border border-white/10 space-y-8">
 
-                {/* Contact Info */}
                 <div className="space-y-2">
                     <p className="text-gray-300">
                         <strong className="text-white">Email:</strong> devoc@farookcollege.ac.in
@@ -26,7 +24,6 @@ text-white py-24 px-6 flex flex-col items-center">
                     </p>
                 </div>
 
-                {/* Contact Form */}
                 <form className="space-y-6">
 
                     <div>
@@ -50,7 +47,6 @@ text-white py-24 px-6 flex flex-col items-center">
                         ></textarea>
                     </div>
 
-                    {/* White Button */}
                     <button className="w-full bg-white text-black py-3 rounded-lg font-semibold 
                                        hover:bg-gray-200 transition shadow-md">
                         Send Message

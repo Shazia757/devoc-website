@@ -70,6 +70,7 @@ bg-gradient-to-b from-[#020617] via-[#0f1c33] to-[#1a2f4f]">
       </Section>
 
       {/* PROGRAM HIGHLIGHTS SECTION */}
+
       <Section title="Program Highlights">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
           {[
@@ -94,6 +95,7 @@ bg-gradient-to-b from-[#020617] via-[#0f1c33] to-[#1a2f4f]">
       </Section>
 
       {/* CTA SECTION */}
+
       <section className="text-center py-24 bg-gradient-to-br from-[#0a1020] to-[#1c2b4d]">
         <h2 className="text-3xl font-bold mb-6 text-white">Ready to Start Your Journey?</h2>
         <Link
@@ -104,9 +106,6 @@ hover:bg-gray-200 transition"
           Register Now
         </Link>
       </section>
-
-
-
     </main>
   );
 }

@@ -69,14 +69,11 @@ export default function ProgramPage() {
     bg-gradient-to-b from-[#020617] via-[#0a1a2d] to-[#0f223a] 
     text-slate-200 py-16 px-4 md:px-10 space-y-16">
 
-
-            {/* Title */}
             <h1 className="text-4xl md:text-5xl font-bold text-center 
                            bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
                 Devoc Program Structure
             </h1>
 
-            {/* Learning Journey */}
             <Section title="Learning Journey">
                 <ul className="list-disc list-inside text-lg text-slate-300 leading-relaxed space-y-1">
                     <li>Introductory Training</li>
@@ -90,7 +87,6 @@ export default function ProgramPage() {
             {/* TIMELINE */}
             <Section title="Program Phases">
                 <div className="relative">
-                    {/* Center Line */}
                     <div className="absolute left-1/2 top-0 h-full w-[2px] bg-slate-600/40 transform -translate-x-1/2"></div>
 
                     <div className="space-y-16">
@@ -100,7 +96,6 @@ export default function ProgramPage() {
                             return (
                                 <div key={index} className="relative grid grid-cols-2 gap-4">
 
-                                    {/* LEFT SIDE */}
                                     <div className={`${isLeft ? "pr-8 text-right" : ""}`}>
                                         {isLeft && (
                                             <>
@@ -123,7 +118,6 @@ export default function ProgramPage() {
                                         )}
                                     </div>
 
-                                    {/* RIGHT SIDE */}
                                     <div className={`${!isLeft ? "pl-8" : ""}`}>
                                         {!isLeft && (
                                             <>
@@ -146,7 +140,6 @@ export default function ProgramPage() {
                                         )}
                                     </div>
 
-                                    {/* DOT */}
                                     <div className="absolute left-1/2 -translate-x-1/2">
                                         <span className="w-5 h-5 bg-slate-300 rounded-full border-[3px] border-black shadow-xl block"></span>
                                     </div>
@@ -157,7 +150,6 @@ export default function ProgramPage() {
                 </div>
             </Section>
 
-            {/* MODE OF LEARNING */}
             <Section title="Mode of Learning">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {[
@@ -187,7 +179,6 @@ export default function ProgramPage() {
                 </div>
             </Section>
 
-            {/* ADDITIONAL INFO */}
             <Section title="Additional Information">
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[

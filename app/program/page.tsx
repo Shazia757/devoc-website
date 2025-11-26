@@ -1,9 +1,9 @@
 'use client';
+
 import Section from "../../components/Section";
 import { useState } from "react";
 import { FaLaptopCode, FaUsers, FaProjectDiagram, FaGraduationCap } from "react-icons/fa";
 
-// Stage Data
 const stages = [
     {
         title: "Stage 1 – Fumigation (2 Weeks)",
@@ -15,44 +15,44 @@ const stages = [
     {
         title: "Stage 2 – Basic Website Development (2 Weeks)",
         details: [
-            "Week 1: Building a basic website using HTML & CSS + project review.",
-            "Week 2: Project presentation and submission."
+            "Week 1: Build website using HTML & CSS + evaluation.",
+            "Week 2: Presentation and submission."
         ]
     },
     {
-        title: "Stage 3 – Technology Exploration & Stack Selection (1 Week)",
+        title: "Stage 3 – Technology Exploration (1 Week)",
         details: [
-            "Introductory classes on different tech stacks (Web, Mobile, Backend, etc.)",
-            "Stack Selection: Students choose their preferred stack."
+            "Learn about different tech stacks.",
+            "Choose your preferred stack."
         ]
     },
     {
-        title: "Stage 4 – Foundation in Selected Stack (Max. 2 Weeks)",
+        title: "Stage 4 – Foundation in Selected Stack (2 Weeks)",
         details: [
-            "Learn basic concepts and structure of chosen framework.",
+            "Learn the fundamentals of chosen framework.",
             "Progress reviewed through mini-assessments."
         ]
     },
     {
-        title: "Stage 5 – Advanced Study + Basic Project (Max. 3 Weeks)",
+        title: "Stage 5 – Advanced Study + Basic Project (3 Weeks)",
         details: [
             "Deep dive into chosen stack.",
-            "Build and submit a basic project for review."
+            "Build and submit a basic project."
         ]
     },
     {
-        title: "Stage 6 – Cloned Project (Max. 2 Weeks)",
+        title: "Stage 6 – Cloned Project (2 Weeks)",
         details: [
-            "Work on a clone project (replicating a real-world app/website).",
+            "Work on a real-world clone project.",
             "Apply industry-level coding practices."
         ]
     },
     {
-        title: "Stage 7 – Advanced Project with Hosting (Max. 3 Weeks)",
+        title: "Stage 7 – Advanced Project & Hosting (3 Weeks)",
         details: [
             "Develop a full-fledged advanced project.",
-            "Learn deployment & hosting (showcasing project online).",
-            "Final presentation and evaluation."
+            "Learn hosting & deployment.",
+            "Final presentation + evaluation."
         ]
     }
 ];
@@ -65,16 +65,20 @@ export default function ProgramPage() {
     };
 
     return (
-        <main className="min-h-screen bg-black text-white py-12 px-4 md:px-8 space-y-10"> {/* Reduced spacing */}
+        <main className="min-h-screen 
+    bg-gradient-to-b from-[#020617] via-[#0a1a2d] to-[#0f223a] 
+    text-slate-200 py-16 px-4 md:px-10 space-y-16">
 
-            {/* Hero Section */}
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-600 tracking-tight"> {/* Better UI */}
+
+            {/* Title */}
+            <h1 className="text-4xl md:text-5xl font-bold text-center 
+                           bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
                 Devoc Program Structure
             </h1>
 
-            {/* Learning Journey Section */}
-            <Section title="Learning Journey" className="mb-4"> {/* Reduced margin */}
-                <ul className="list-disc list-inside text-lg text-gray-300 leading-relaxed"> {/* Better readability */}
+            {/* Learning Journey */}
+            <Section title="Learning Journey">
+                <ul className="list-disc list-inside text-lg text-slate-300 leading-relaxed space-y-1">
                     <li>Introductory Training</li>
                     <li>Hands-on Workshops</li>
                     <li>Guided Projects</li>
@@ -83,71 +87,145 @@ export default function ProgramPage() {
                 </ul>
             </Section>
 
-            {/* Program Phases Section */}
-            <Section title="Program Phases" className="mb-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4"> {/* Reduced gap */}
-                    {stages.map((stage, index) => (
-                        <div key={index} className="bg-[#012b4a] p-4 rounded-xl shadow-md hover:shadow-2xl hover:bg-[#01395f] transition-all duration-300"> {/* Better UI */}
-                            <button
-                                onClick={() => toggleStage(index)}
-                                className="w-full text-left text-lg font-semibold text-cyan-300 hover:text-white transition"
-                            >
-                                {stage.title}
-                            </button>
-                            <div
-                                className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index ? "max-h-96 py-3" : "max-h-0"}`}
-                            >
-                                <ul className="pl-6 pr-4 text-gray-300 list-disc space-y-1 text-sm"> {/* Reduced spacing */}
-                                    {stage.details.map((detail, i) => (
-                                        <li key={i}>{detail}</li>
-                                    ))}
-                                </ul>
+            {/* TIMELINE */}
+            <Section title="Program Phases">
+                <div className="relative">
+                    {/* Center Line */}
+                    <div className="absolute left-1/2 top-0 h-full w-[2px] bg-slate-600/40 transform -translate-x-1/2"></div>
+
+                    <div className="space-y-16">
+                        {stages.map((stage, index) => {
+                            const isLeft = index % 2 === 0;
+
+                            return (
+                                <div key={index} className="relative grid grid-cols-2 gap-4">
+
+                                    {/* LEFT SIDE */}
+                                    <div className={`${isLeft ? "pr-8 text-right" : ""}`}>
+                                        {isLeft && (
+                                            <>
+                                                <button
+                                                    onClick={() => toggleStage(index)}
+                                                    className="text-lg font-semibold text-slate-200 hover:text-white transition"
+                                                >
+                                                    {stage.title}
+                                                </button>
+
+                                                <div className={`overflow-hidden transition-all duration-500 
+                                                    ${openIndex === index ? "max-h-96 py-3" : "max-h-0"}`}>
+                                                    <ul className="text-slate-400 list-disc space-y-1 text-sm inline-block text-left">
+                                                        {stage.details.map((d, i) => (
+                                                            <li key={i}>{d}</li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </>
+                                        )}
+                                    </div>
+
+                                    {/* RIGHT SIDE */}
+                                    <div className={`${!isLeft ? "pl-8" : ""}`}>
+                                        {!isLeft && (
+                                            <>
+                                                <button
+                                                    onClick={() => toggleStage(index)}
+                                                    className="text-lg font-semibold text-slate-200 hover:text-white transition"
+                                                >
+                                                    {stage.title}
+                                                </button>
+
+                                                <div className={`overflow-hidden transition-all duration-500 
+                                                    ${openIndex === index ? "max-h-96 py-3" : "max-h-0"}`}>
+                                                    <ul className="text-slate-400 list-disc space-y-1 text-sm">
+                                                        {stage.details.map((d, i) => (
+                                                            <li key={i}>{d}</li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </>
+                                        )}
+                                    </div>
+
+                                    {/* DOT */}
+                                    <div className="absolute left-1/2 -translate-x-1/2">
+                                        <span className="w-5 h-5 bg-slate-300 rounded-full border-[3px] border-black shadow-xl block"></span>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </Section>
+
+            {/* MODE OF LEARNING */}
+            <Section title="Mode of Learning">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {[
+                        {
+                            icon: <FaLaptopCode className="text-slate-300 text-3xl" />,
+                            title: "Hybrid Learning",
+                            desc: "Online & offline classes + workshops."
+                        },
+                        {
+                            icon: <FaUsers className="text-slate-300 text-3xl" />,
+                            title: "Flexible Duration",
+                            desc: "Progress at your own pace."
+                        },
+                    ].map((item, index) => (
+                        <div
+                            key={index}
+                            className="bg-[#0F172A]/70 backdrop-blur-md p-6 rounded-xl border border-white/10
+                                       shadow-lg hover:shadow-2xl transition-all flex items-center gap-4 hover:bg-[#1E293B]/60"
+                        >
+                            {item.icon}
+                            <div>
+                                <h2 className="text-xl font-semibold text-white">{item.title}</h2>
+                                <p className="text-slate-400 text-sm">{item.desc}</p>
                             </div>
                         </div>
                     ))}
                 </div>
             </Section>
 
-            {/* Mode of Learning */}
-            <Section title="Mode of Learning" className="mb-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4"> {/* Reduced gap */}
-                    <div className="bg-[#012b4a] p-5 rounded-xl shadow-md hover:shadow-2xl transition-all flex items-center gap-4 hover:bg-[#01395f]">
-                        <FaLaptopCode className="text-cyan-400 text-3xl" />
-                        <div>
-                            <h2 className="text-xl font-semibold text-cyan-300">Hybrid Learning</h2>
-                            <p className="text-gray-300 text-sm">Combination of online & offline classes, workshops, and self-learning.</p>
-                        </div>
-                    </div>
-                    <div className="bg-[#012b4a] p-5 rounded-xl shadow-md hover:shadow-2xl transition-all flex items-center gap-4 hover:bg-[#01395f]">
-                        <FaUsers className="text-cyan-400 text-3xl" />
-                        <div>
-                            <h2 className="text-xl font-semibold text-cyan-300">Flexible Duration</h2>
-                            <p className="text-gray-300 text-sm">Progress at your own pace, moving stage by stage.</p>
-                        </div>
-                    </div>
-                </div>
-            </Section>
-
-            {/* Additional Information */}
-            <Section title="Additional Information" className="mb-4">
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"> {/* Reduced gap */}
+            {/* ADDITIONAL INFO */}
+            <Section title="Additional Information">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[
-                        { icon: <FaGraduationCap className="text-cyan-400 text-3xl" />, title: "Pre-Fumigation Classes", desc: "₹500 per week (optional prep classes)" },
-                        { icon: <FaProjectDiagram className="text-cyan-400 text-3xl" />, title: "Caution Deposit", desc: "Refundable upon course completion" },
-                        { icon: <FaLaptopCode className="text-cyan-400 text-3xl" />, title: "GitHub & Soft Skills", desc: "Learn version control, communication, and teamwork." },
-                        { icon: <FaUsers className="text-cyan-400 text-3xl" />, title: "Mock Interviews", desc: "Prepare students for real job scenarios." }
+                        {
+                            icon: <FaGraduationCap className="text-slate-300 text-3xl" />,
+                            title: "Pre-Fumigation Classes",
+                            desc: "₹500 per week (optional)."
+                        },
+                        {
+                            icon: <FaProjectDiagram className="text-slate-300 text-3xl" />,
+                            title: "Caution Deposit",
+                            desc: "Refundable after course completion."
+                        },
+                        {
+                            icon: <FaLaptopCode className="text-slate-300 text-3xl" />,
+                            title: "GitHub & Soft Skills",
+                            desc: "Learn version control + communication."
+                        },
+                        {
+                            icon: <FaUsers className="text-slate-300 text-3xl" />,
+                            title: "Mock Interviews",
+                            desc: "Realistic interview practice."
+                        }
                     ].map((card, idx) => (
-                        <div key={idx} className="bg-[#012b4a] p-5 rounded-xl shadow-md hover:shadow-2xl transition-all flex items-center gap-4 hover:bg-[#01395f]">
+                        <div
+                            key={idx}
+                            className="bg-[#0F172A]/70 backdrop-blur-md p-6 rounded-xl border border-white/10 
+                                       shadow-lg hover:shadow-2xl transition-all flex items-center gap-4 hover:bg-[#1E293B]/60"
+                        >
                             {card.icon}
                             <div>
-                                <h3 className="text-lg font-semibold text-cyan-300">{card.title}</h3>
-                                <p className="text-gray-300 text-sm">{card.desc}</p>
+                                <h3 className="text-lg font-semibold text-white">{card.title}</h3>
+                                <p className="text-slate-400 text-sm">{card.desc}</p>
                             </div>
                         </div>
                     ))}
                 </div>
             </Section>
-
         </main>
     );
 }

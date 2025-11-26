@@ -7,36 +7,44 @@ export default function Home() {
 
       {/* HERO SECTION */}
       <section className="flex flex-col justify-center items-center text-center 
-                    py-40 md:py-56 lg:py-72 px-6 bg-gradient-to-b from-[#001e3c] via-[#003366] to-[#006699]">
-        <h1 className="text-5xl md:text-6xl font-bold mb-6">
+py-48 md:py-72 px-6 
+bg-gradient-to-b from-[#020617] via-[#0f1c33] to-[#1a2f4f]">
+
+        <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight text-white drop-shadow-xl">
           Devoc — Learn Software Development the Right Way
         </h1>
-        <p className="text-gray-200 max-w-2xl text-lg md:text-xl mb-8">
+
+        <p className="text-gray-400 max-w-2xl text-lg md:text-xl mb-10 leading-relaxed">
           Breaking barriers for beginners. Simplifying complex concepts.
           Grow technically and personally, preparing for the competitive job market.
         </p>
+
         <Link
           href="/register"
-          className="bg-gray-100 text-black px-8 py-3 rounded-lg font-semibold hover:bg-gray-200 transition"
+          className="bg-white text-black px-8 py-3 rounded-lg font-semibold 
+  hover:bg-gray-200 transition shadow-sm"
         >
           Register Now
         </Link>
       </section>
 
       {/* ABOUT SECTION */}
-      <Section id="about" title="What is Devoc?">
-        <p className="text-gray-200">
-          DeVoc is a space to learn software development the easy way—breaking barriers for beginners, simplifying complex concepts, and developing essential soft skills. We aim to move beyond the limitations of traditional learning methods. Our goal is to create an environment where students can grow technically and personally, preparing them for the competitive job market. It is open to all students of Farook College.
+
+      <Section id="about" title="What is Devoc?" className="scroll-mt-24">
+        <p className="text-gray-300 leading-relaxed">
+          DeVoc is a place to learn software development the easy way—breaking barriers for beginners,
+          simplifying complex concepts, and developing essential soft skills.
         </p>
 
         <h3 className="text-2xl font-semibold text-gray-200 mt-8">Mode of Learning</h3>
-        <ul className="list-disc list-inside mt-4 space-y-2 text-gray-300">
+        <ul className="list-disc list-inside mt-4 space-y-2 text-gray-400">
+
           <li><strong>Hybrid:</strong> Combination of online + offline classes, workshops, and self-learning.</li>
           <li><strong>Flexible Duration:</strong> Students can progress at their own pace, moving stage by stage.</li>
         </ul>
 
         <h3 className="text-2xl font-semibold text-gray-200 mt-8">What We Provide</h3>
-        <ul className="list-disc list-inside mt-4 space-y-2 text-gray-300">
+        <ul className="list-disc list-inside mt-4 space-y-2 text-gray-400">
           <li><strong>Guidance in Coding & Programming:</strong> From basics to advanced levels, with freedom to choose any programming language or framework.</li>
           <li><strong>Learning Resources:</strong> Curated study materials, tools, and structured guidance.</li>
           <li><strong>Mentorship:</strong> Senior students and mentors to provide continuous support.</li>
@@ -47,7 +55,7 @@ export default function Home() {
         </ul>
 
         <h3 className="text-2xl font-semibold text-gray-200 mt-8">Expected Outcomes</h3>
-        <ul className="list-disc list-inside mt-4 space-y-2 text-gray-300">
+        <ul className="list-disc list-inside mt-4 space-y-2 text-gray-400">
           <li>Acquire strong foundations in coding and software development.</li>
           <li>Complete real projects that strengthen their portfolio.</li>
           <li>Gain confidence through mock interviews and real-world exposure.</li>
@@ -56,7 +64,7 @@ export default function Home() {
         </ul>
 
         <h3 className="text-2xl font-semibold text-gray-200 mt-8">Our Commitment</h3>
-        <p className="text-gray-200 mt-4">
+        <p className="text-gray-400 mt-4">
           We assure that DeVoc will focus on quality rather than quantity, ensuring every participant receives personal guidance and practical experience.
         </p>
       </Section>
@@ -64,43 +72,40 @@ export default function Home() {
       {/* PROGRAM HIGHLIGHTS SECTION */}
       <Section title="Program Highlights">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
-          <div className="bg-gradient-to-br from-[#00264d] to-[#004080] p-6 rounded-lg shadow hover:shadow-lg transition">
-            <h3 className="text-xl font-semibold mb-2">Hybrid Learning</h3>
-            <p className="text-gray-200">
-              Combination of online + offline classes, workshops, and self-learning.
-            </p>
-          </div>
-          <div className="bg-gradient-to-br from-[#00264d] to-[#004080] p-6 rounded-lg shadow hover:shadow-lg transition">
-            <h3 className="text-xl font-semibold mb-2">Mentorship</h3>
-            <p className="text-gray-200">
-              Guidance from senior students and professional mentors.
-            </p>
-          </div>
-          <div className="bg-gradient-to-br from-[#00264d] to-[#004080] p-6 rounded-lg shadow hover:shadow-lg transition">
-            <h3 className="text-xl font-semibold mb-2">Hands-on Projects</h3>
-            <p className="text-gray-200">
-              Minimum of 3 real projects by the end of the program.
-            </p>
-          </div>
-          <div className="bg-gradient-to-br from-[#00264d] to-[#004080] p-6 rounded-lg shadow hover:shadow-lg transition">
-            <h3 className="text-xl font-semibold mb-2">Career Training</h3>
-            <p className="text-gray-200">
-              Mock interviews, resume building, and industry exposure.
-            </p>
-          </div>
+          {[
+            { title: "Hybrid Learning", desc: "Online + offline interactive learning experience." },
+            { title: "Mentorship", desc: "Guidance from senior students and developers." },
+            { title: "Hands-on Projects", desc: "Build 3 real-world projects by the end." },
+            { title: "Career Training", desc: "Mock interviews, resume prep, and industry guidance." }
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="p-6 rounded-2xl border border-white/10 shadow-md 
+                 bg-white/5 backdrop-blur 
+                 hover:bg-white/10 hover:shadow-xl transition"
+            >
+              <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+              <p className="text-gray-300">{item.desc}</p>
+            </div>
+          ))}
         </div>
+
+
       </Section>
 
       {/* CTA SECTION */}
-      <section className="text-center py-20 bg-gradient-to-br from-[#00264d] to-[#004080]">
-        <h2 className="text-3xl font-bold mb-6">Ready to Start Your Journey?</h2>
+      <section className="text-center py-24 bg-gradient-to-br from-[#0a1020] to-[#1c2b4d]">
+        <h2 className="text-3xl font-bold mb-6 text-white">Ready to Start Your Journey?</h2>
         <Link
           href="/register"
-          className="bg-gray-100 text-black px-8 py-3 rounded-lg font-semibold hover:bg-gray-200 transition"
+          className="bg-white text-black px-8 py-3 rounded-lg font-semibold 
+hover:bg-gray-200 transition"
         >
           Register Now
         </Link>
       </section>
+
+
 
     </main>
   );

@@ -1,64 +1,101 @@
-import Link from "next/link";
+'use client';
+
+import { useState } from "react";
 
 export default function RegisterPage() {
+    const [fullName, setFullName] = useState("");
+    const [email, setEmail] = useState("");
+    const [department, setDepartment] = useState("");
+    const [message, setMessage] = useState("");
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        try {
+            const res = await fetch("/api/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ fullName, email, department }),
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                setMessage("Registration successful!");
+                setFullName("");
+                setEmail("");
+                setDepartment("");
+            } else {
+                setMessage(data.message || "Something went wrong.");
+            }
+        } catch (err) {
+            setMessage("Error submitting registration.");
+        }
+    };
+
     return (
-        <main className="bg-black text-white">
+        <main className="min-h-screen bg-gradient-to-b from-[#020617] via-[#0f1c33] to-[#1a2f4f] 
+                     text-white py-24 px-6 flex flex-col items-center">
 
-            {/* HERO SECTION */}
-            <section className="flex flex-col justify-center items-center text-center py-32 px-6 bg-gradient-to-b from-[#001e3c] via-[#003366] to-[#006699]">
-                <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                    Register for Devoc
-                </h1>
-                <p className="text-gray-200 max-w-2xl mb-12 text-lg md:text-xl">
-                    Join an empowering program designed to take you from beginner to
-                    confident developer. Fill out the form below to begin your journey.
-                </p>
-            </section>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center tracking-tight">
+                Register for Devoc
+            </h1>
 
-            {/* REGISTRATION FORM */}
-            <section className="flex justify-center px-6 -mt-16">
-                <form className="bg-[#00264d] bg-gradient-to-br from-[#00264d] to-[#004080] p-10 rounded-xl shadow-xl w-full max-w-xl space-y-6">
+            <p className="text-gray-300 max-w-xl text-center mb-10 text-lg">
+                Join an empowering program designed to take you from beginner to confident developer.
+            </p>
+
+            <section className="w-full max-w-xl">
+                <form
+                    onSubmit={handleSubmit}
+                    className="bg-white/5 backdrop-blur-lg border border-white/10 p-10 rounded-2xl shadow-2xl space-y-6"
+                >
 
                     <div>
-                        <label className="block text-sm mb-2">Full Name</label>
+                        <label className="block text-sm mb-2 text-gray-300">Full Name</label>
                         <input
                             type="text"
-                            className="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
-                            placeholder="John Doe"
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            className="w-full px-4 py-3 bg-[#0c1624] border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white/40"
+                            placeholder="Enter your name"
+                            required
                         />
                     </div>
 
                     <div>
-                        <label className="block text-sm mb-2">Email</label>
+                        <label className="block text-sm mb-2 text-gray-300">Email</label>
                         <input
                             type="email"
-                            className="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
-                            placeholder="example@college.edu"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full px-4 py-3 bg-[#0c1624] border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white/40"
+                            placeholder="Enter your email address"
+                            required
                         />
                     </div>
 
                     <div>
-                        <label className="block text-sm mb-2">Department</label>
+                        <label className="block text-sm mb-2 text-gray-300">Department</label>
                         <input
                             type="text"
-                            className="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                            value={department}
+                            onChange={(e) => setDepartment(e.target.value)}
+                            className="w-full px-4 py-3 bg-[#0c1624] border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white/40"
                             placeholder="Computer Science, Economics, etc."
+                            required
                         />
                     </div>
 
-                    <button className="w-full bg-gray-100 text-black py-3 rounded-lg font-semibold hover:bg-gray-300 transition">
+                    <button className="w-full bg-white text-black py-3 rounded-lg font-semibold hover:bg-gray-200 transition shadow-md">
                         Submit Registration
                     </button>
+
+                    {message && (
+                        <p className="text-center text-green-400 mt-2">{message}</p>
+                    )}
                 </form>
             </section>
-
-            {/* BACK LINK */}
-            <div className="text-center mt-10">
-                <Link href="/" className="text-cyan-400 hover:underline">
-                    ← Back to Home
-                </Link>
-            </div>
-
         </main>
     );
 }
